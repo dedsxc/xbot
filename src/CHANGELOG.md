@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.1](https://github.com/dedsxc/xbot/compare/xbot-3.4.0...xbot-3.4.1) (2026-12-09)
+
+
+### Performance Improvements
+
+* **browser:** serialize Chromium sessions and reduce Selenium RAM usage ([#236](https://github.com/dedsxc/xbot/issues/236)) ([924d45e](https://github.com/dedsxc/xbot/commit/924d45e9a6f5a9eff76e22f1b6a672b29a41d126))
+
 ## [3.4.0](https://github.com/dedsxc/xbot/compare/xbot-3.3.1...xbot-3.4.0) (2026-02-22)
 
 
