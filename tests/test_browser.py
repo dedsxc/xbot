@@ -361,24 +361,66 @@ class BrowserTestCase(unittest.TestCase):
 
     def test_driver_quit_when_cookie_import_fails(self):
         _, log_error, _ = self._run_with_failure(import_cookies=RuntimeError("cookie failure"))
-        self.assertIn("cookie failure", str(log_error.call_args.args[1]))
+        args = log_error.call_args.args
+        self.assertEqual(args[1], "RuntimeError")
+        self.assertIn("cookie failure", str(args[-1]))
 
     def test_driver_quit_when_navigation_fails(self):
         _, log_error, _ = self._run_with_failure(driver_get=RuntimeError("navigation failure"))
-        self.assertIn("navigation failure", str(log_error.call_args.args[1]))
+        args = log_error.call_args.args
+        self.assertEqual(args[1], "RuntimeError")
+        self.assertIn("navigation failure", str(args[-1]))
 
     def test_driver_quit_when_posting_fails(self):
-        _, log_error, _ = self._run_with_failure(post=RuntimeError("post failure"))
-        self.assertIn("post failure", str(log_error.call_args.args[1]))
+        stack, driver, _, post_mock = self._patch_browser_session()
+        with stack:
+            driver.current_url = "https://x.com/compose/post"
+            post_mock.side_effect = RuntimeError("post failure")
+            with mock.patch.object(browser.log, "error") as log_error:
+                browser.tweet_with_media(tweet_text="hello")
+        driver.quit.assert_called_once()
+        self._assert_browser_lock_released()
+        args = log_error.call_args.args
+        self.assertEqual(args[1], "RuntimeError")
+        self.assertEqual(args[2], "https://x.com/compose/post")
+        self.assertIn("post failure", str(args[-1]))
 
     def test_driver_quit_when_error_screenshot_fails(self):
-        _, log_error, log_warning = self._run_with_failure(
-            post=RuntimeError("post failure"),
-            screenshot=RuntimeError("screenshot failure"),
-        )
-        self.assertIn("post failure", str(log_error.call_args.args[1]))
+        stack, driver, _, post_mock = self._patch_browser_session()
+        with stack:
+            driver.current_url = "https://x.com/compose/post"
+            post_mock.side_effect = RuntimeError("post failure")
+            driver.save_screenshot.side_effect = RuntimeError("screenshot failure")
+            with mock.patch.object(browser.log, "error") as log_error, mock.patch.object(
+                browser.log, "warning"
+            ) as log_warning:
+                browser.tweet_with_media(tweet_text="hello")
+        driver.quit.assert_called_once()
+        self._assert_browser_lock_released()
+        args = log_error.call_args.args
+        self.assertEqual(args[1], "RuntimeError")
+        self.assertEqual(args[2], "https://x.com/compose/post")
+        self.assertIn("post failure", str(args[-1]))
         warning_messages = [str(call.args[0]).lower() for call in log_warning.call_args_list]
         self.assertTrue(any("screenshot" in message for message in warning_messages))
+
+    def test_current_url_failure_logs_cleanly_and_still_cleans_up(self):
+        stack, driver, _, post_mock = self._patch_browser_session()
+        with stack:
+            type(driver).current_url = mock.PropertyMock(
+                side_effect=RuntimeError("url failure")
+            )
+            post_mock.side_effect = RuntimeError("post failure")
+            with mock.patch.object(browser.log, "error") as log_error:
+                browser.tweet_with_media(tweet_text="hello")
+
+        driver.save_screenshot.assert_called()
+        driver.quit.assert_called_once()
+        self._assert_browser_lock_released()
+        args = log_error.call_args.args
+        self.assertEqual(args[1], "RuntimeError")
+        self.assertEqual(args[2], "unknown")
+        self.assertIn("post failure", str(args[-1]))
 
     def test_quit_failure_does_not_escape_or_keep_lock(self):
         stack, driver, _, _ = self._patch_browser_session()
@@ -402,7 +444,10 @@ class BrowserTestCase(unittest.TestCase):
             browser.tweet_with_media(tweet_text="hello")
 
         log_error.assert_called_once()
-        self.assertIn("startup failure", str(log_error.call_args.args[1]))
+        args = log_error.call_args.args
+        self.assertEqual(args[1], "RuntimeError")
+        self.assertEqual(args[2], "unknown")
+        self.assertIn("startup failure", str(args[-1]))
         screenshot_mock.assert_not_called()
         self._assert_browser_lock_released()
 
@@ -429,7 +474,6 @@ class BrowserTestCase(unittest.TestCase):
             "--mute-audio",
             "--no-first-run",
             "--disable-software-rasterizer",
-            "--blink-settings=imagesEnabled=false",
             "--renderer-process-limit=1",
             "--js-flags=--max-old-space-size=256",
         )
@@ -437,6 +481,7 @@ class BrowserTestCase(unittest.TestCase):
             self.assertIn(argument, options.arguments)
         self.assertIn("--headless", options.arguments)
         self.assertNotIn("--headless=new", options.arguments)
+        self.assertNotIn("--blink-settings=imagesEnabled=false", options.arguments)
         self.assertNotIn("prefs", options.experimental_options)
 
     def test_window_size_and_page_load_timeout(self):

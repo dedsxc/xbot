@@ -50,7 +50,7 @@ CHROME_ARGUMENTS = (
     "--mute-audio",
     "--no-first-run",
     "--disable-software-rasterizer",
-    "--blink-settings=imagesEnabled=false",
+    # Keep Blink images enabled: disabling them breaks X's client-side image/blob decoding during media upload.
     "--renderer-process-limit=1",
     "--js-flags=--max-old-space-size=256",
 )
@@ -172,9 +172,19 @@ def tweet_with_media(filename=None, tweet_text=None, tweet_comment=None):
 
             twitter_post_media_selenium(driver, tweet_text, filename)
         except Exception as e:
+            current_url = "unknown"
             if driver is not None:
+                try:
+                    current_url = driver.current_url
+                except Exception:
+                    current_url = "unknown"
                 _safe_screenshot(driver, "screenshot/error.png")
-            log.error("[tweet_with_media] Error while posting tweet: %s", e)
+            log.error(
+                "[tweet_with_media] Error while posting tweet (%s at %s): %s",
+                type(e).__name__,
+                current_url,
+                e,
+            )
         finally:
             if driver is not None:
                 try:
