@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.2](https://github.com/dedsxc/xbot/compare/xbot-3.4.1...xbot-3.4.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **browser:** re-enable Blink images for media uploads and improve error logs ([#238](https://github.com/dedsxc/xbot/issues/238)) ([4f1157f](https://github.com/dedsxc/xbot/commit/4f1157f0d7402440cd675e1adb6c9f59d75c648e))
+
 ## [3.4.1](https://github.com/dedsxc/xbot/compare/xbot-3.4.0...xbot-3.4.1) (2026-12-09)
 
 
