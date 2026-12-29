@@ -2,12 +2,19 @@
   extends: ['config:recommended','docker:pinDigests','helpers:pinGitHubActionDigests',':pinDevDependencies'],
   automergeType: 'branch',
   labels: ['renovate'],
-  commitMessagePrefix: 'deps:',
+  commitMessagePrefix: 'deps(misc):',
   packageRules: [
+    // Keep before the src/** rules, so they win for files in src
+    {
+      description: 'Docker updates outside src',
+      matchDatasources: ['docker'],
+      commitMessagePrefix: 'deps(docker):'
+    },
     {
       description: 'Auto merge GitHub Actions',
       matchDatasources: ['github-tags'],
       groupName: "github-action",
+      commitMessagePrefix: 'deps(github-action):',
       automerge: true
     },
     // Group digest update
@@ -15,28 +22,32 @@
       "description": "Digest updates",
       "matchUpdateTypes": ["digest"],
       "groupName": "components digests",
-      "matchFileNames": ["src/**"]
+      "matchFileNames": ["src/**"],
+      "commitMessagePrefix": "deps(components):"
     },
     // Group patch update
     {
       "description": "Patch updates",
       "matchUpdateTypes": ["patch"],
       "groupName": "components patches",
-      "matchFileNames": ["src/**"]
+      "matchFileNames": ["src/**"],
+      "commitMessagePrefix": "deps(components):"
     },
     // Group minor update
     {
       "description": "Minor updates",
       "matchUpdateTypes": ["minor"],
       "groupName": "components minors",
-      "matchFileNames": ["src/**"]
+      "matchFileNames": ["src/**"],
+      "commitMessagePrefix": "deps(components):"
     },
     // Group major update
     {
       "description": "Major updates",
       "matchUpdateTypes": ["major"],
       "groupName": "components majors",
-      "matchFileNames": ["src/**"]
+      "matchFileNames": ["src/**"],
+      "commitMessagePrefix": "deps(components):"
     }
   ]
 }
