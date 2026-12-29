@@ -2,6 +2,7 @@
   extends: ['config:recommended','docker:pinDigests','helpers:pinGitHubActionDigests',':pinDevDependencies'],
   automergeType: 'branch',
   labels: ['renovate'],
+  commitMessagePrefix: 'deps:',
   packageRules: [
     {
       description: 'Auto merge GitHub Actions',
@@ -14,32 +15,28 @@
       "description": "Digest updates",
       "matchUpdateTypes": ["digest"],
       "groupName": "components digests",
-      "matchFileNames": ["src/**"],
-      "commitMessagePrefix": "chore:"
+      "matchFileNames": ["src/**"]
     },
     // Group patch update
     {
       "description": "Patch updates",
       "matchUpdateTypes": ["patch"],
       "groupName": "components patches",
-      "matchFileNames": ["src/**"],
-      "commitMessagePrefix": "fix:"
+      "matchFileNames": ["src/**"]
     },
     // Group minor update
     {
       "description": "Minor updates",
       "matchUpdateTypes": ["minor"],
       "groupName": "components minors",
-      "matchFileNames": ["src/**"],
-      "commitMessagePrefix": "feat:"
+      "matchFileNames": ["src/**"]
     },
     // Group major update
     {
       "description": "Major updates",
       "matchUpdateTypes": ["major"],
       "groupName": "components majors",
-      "matchFileNames": ["src/**"],
-      "commitMessagePrefix": "BREAKING CHANGE:"
+      "matchFileNames": ["src/**"]
     }
   ]
 }
