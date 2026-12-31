@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.4.2](https://github.com/dedsxc/xbot/compare/xbot-3.4.1...xbot-3.4.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **browser:** re-enable Blink images for media uploads and improve error logs ([#238](https://github.com/dedsxc/xbot/issues/238)) ([4f1157f](https://github.com/dedsxc/xbot/commit/4f1157f0d7402440cd675e1adb6c9f59d75c648e))
+
+
+### Dependencies
+
+* **ollama:** update dependency ollama to v0.6.5 ([#246](https://github.com/dedsxc/xbot/issues/246)) ([f748574](https://github.com/dedsxc/xbot/commit/f7485745c35640ad7a27b26459a6c8dfe380db6c))
+* **praw:** update dependency praw to v7.8.2 ([#247](https://github.com/dedsxc/xbot/issues/247)) ([914e5bd](https://github.com/dedsxc/xbot/commit/914e5bd4111e4fe353743bb8b4bddbd3f18104cc))
+
 ## [3.4.1](https://github.com/dedsxc/xbot/compare/xbot-3.4.0...xbot-3.4.1) (2026-12-09)
 
 
