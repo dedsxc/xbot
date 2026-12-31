@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.4.3](https://github.com/dedsxc/xbot/compare/xbot-3.4.2...xbot-3.4.3) (2026-12-31)
+
+
+### Dependencies
+
+* **requests:** update dependency requests to v2.34.2 ([#250](https://github.com/dedsxc/xbot/issues/250)) ([79dd72e](https://github.com/dedsxc/xbot/commit/79dd72e1d528871b27c999f40ac076d0e0bd6e3f))
+* **selenium:** update dependency selenium to v4.55.0 ([#251](https://github.com/dedsxc/xbot/issues/251)) ([f157d4d](https://github.com/dedsxc/xbot/commit/f157d4d3aaad93048eb6e4cc191a25d0c054912c))
+* **uvicorn:** update dependency uvicorn to v0.58.0 ([#252](https://github.com/dedsxc/xbot/issues/252)) ([abb826f](https://github.com/dedsxc/xbot/commit/abb826f186b41d4969949ea01eff5a2f47e63824))
+
 ## [3.4.2](https://github.com/dedsxc/xbot/compare/xbot-3.4.1...xbot-3.4.2) (2026-12-31)
 
 
