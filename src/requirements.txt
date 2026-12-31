@@ -2,7 +2,7 @@ praw==7.8.2
 selenium==4.55.0
 selenium-stealth==1.0.6
 redis==5.3.1
-requests==2.32.5
+requests==2.34.2
 fastapi==0.129.2
 uvicorn==0.58.0
 pydantic==2.12.5
